@@ -1,0 +1,2 @@
+rootProject.name = 'CoworkingsEmpresariales'
+include 'notification-service'
