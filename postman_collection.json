@@ -1,0 +1,450 @@
+{
+  "info": {
+    "name": "Coworkings Empresariales API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:8080" },
+    { "key": "notif_url", "value": "http://localhost:8081" },
+    { "key": "admin_token", "value": "" },
+    { "key": "operador_token", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. AUTH",
+      "item": [
+        {
+          "name": "Login ADMIN",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var json = pm.response.json();",
+                  "pm.collectionVariables.set('admin_token', json.token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@mail.com\",\n  \"password\": \"admin\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/auth/login",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "auth", "login"]
+            }
+          }
+        },
+        {
+          "name": "Login OPERADOR",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var json = pm.response.json();",
+                  "pm.collectionVariables.set('operador_token', json.token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"operador@mail.com\",\n  \"password\": \"operador\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/auth/login",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "auth", "login"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. USERS (ADMIN)",
+      "item": [
+        {
+          "name": "Crear Operador",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{admin_token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"operador@mail.com\",\n  \"password\": \"operador\",\n  \"name\": \"Operador 1\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/users/operador",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "users", "operador"]
+            }
+          }
+        },
+        {
+          "name": "Listar Usuarios",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{admin_token}}" }],
+            "url": {
+              "raw": "http://localhost:8080/api/users",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "users"]
+            }
+          }
+        },
+        {
+          "name": "Obtener Usuario por ID",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{admin_token}}" }],
+            "url": {
+              "raw": "http://localhost:8080/api/users/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "users", "1"]
+            }
+          }
+        },
+        {
+          "name": "Asignar Sede a Operador",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Authorization", "value": "Bearer {{admin_token}}" }],
+            "url": {
+              "raw": "http://localhost:8080/api/users/2/branches/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "users", "2", "branches", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. BRANCHES (ADMIN)",
+      "item": [
+        {
+          "name": "Crear Sede",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{admin_token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Sede Centro\",\n  \"address\": \"Calle 10 #5-20\",\n  \"maxCapacity\": 50,\n  \"costHour\": 15000\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/branches",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "branches"]
+            }
+          }
+        },
+        {
+          "name": "Listar Sedes",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{admin_token}}" }],
+            "url": {
+              "raw": "http://localhost:8080/api/branches",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "branches"]
+            }
+          }
+        },
+        {
+          "name": "Obtener Sede por ID",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{admin_token}}" }],
+            "url": {
+              "raw": "http://localhost:8080/api/branches/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "branches", "1"]
+            }
+          }
+        },
+        {
+          "name": "Actualizar Sede",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{admin_token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Sede Centro Actualizada\",\n  \"address\": \"Calle 10 #5-25\",\n  \"maxCapacity\": 60,\n  \"costHour\": 18000\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/branches/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "branches", "1"]
+            }
+          }
+        },
+        {
+          "name": "Eliminar Sede",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{admin_token}}" }],
+            "url": {
+              "raw": "http://localhost:8080/api/branches/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "branches", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. ACCESS (OPERADOR)",
+      "item": [
+        {
+          "name": "Registrar Ingreso",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{operador_token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"branchId\": 1,\n  \"personName\": \"Juan Perez\",\n  \"personDocument\": \"123456\",\n  \"personEmail\": \"juan@mail.com\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/access/entry",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "access", "entry"]
+            }
+          }
+        },
+        {
+          "name": "Registrar Salida",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{operador_token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"personDocument\": \"123456\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/access/exit",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "access", "exit"]
+            }
+          }
+        },
+        {
+          "name": "Personas Activas en Sede",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{operador_token}}" }],
+            "url": {
+              "raw": "http://localhost:8080/api/access/active/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "access", "active", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. COUPONS (AMBOS)",
+      "item": [
+        {
+          "name": "Cupones por Persona",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{operador_token}}" }],
+            "url": {
+              "raw": "http://localhost:8080/api/coupons/person/123456",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "coupons", "person", "123456"]
+            }
+          }
+        },
+        {
+          "name": "Redimir Cupon",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Authorization", "value": "Bearer {{operador_token}}" }],
+            "url": {
+              "raw": "http://localhost:8080/api/coupons/1/redeem",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "coupons", "1", "redeem"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. INDICATORS (AMBOS)",
+      "item": [
+        {
+          "name": "Top 10 Personas (General)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{admin_token}}" }],
+            "url": {
+              "raw": "http://localhost:8080/api/indicators/top10-persons",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "indicators", "top10-persons"]
+            }
+          }
+        },
+        {
+          "name": "Top 10 Personas por Sede",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{admin_token}}" }],
+            "url": {
+              "raw": "http://localhost:8080/api/indicators/top10-persons/branch/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "indicators", "top10-persons", "branch", "1"]
+            }
+          }
+        },
+        {
+          "name": "Personas Primera Vez",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{admin_token}}" }],
+            "url": {
+              "raw": "http://localhost:8080/api/indicators/first-time",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "indicators", "first-time"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "7. INDICATORS (OPERADOR)",
+      "item": [
+        {
+          "name": "Ingresos Economicos",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{operador_token}}" }],
+            "url": {
+              "raw": "http://localhost:8080/api/indicators/income",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "indicators", "income"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "8. INDICATORS (ADMIN)",
+      "item": [
+        {
+          "name": "Top 3 Operadores Semana",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{admin_token}}" }],
+            "url": {
+              "raw": "http://localhost:8080/api/indicators/top3-operators",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "indicators", "top3-operators"]
+            }
+          }
+        },
+        {
+          "name": "Top 3 Sedes Facturacion",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{admin_token}}" }],
+            "url": {
+              "raw": "http://localhost:8080/api/indicators/top3-branches",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "indicators", "top3-branches"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "9. NOTIFICATIONS (Microservicio 8081)",
+      "item": [
+        {
+          "name": "Enviar Notificacion (Test directo)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"personName\": \"Juan Perez\",\n  \"personDocument\": \"123456\",\n  \"personEmail\": \"juan@mail.com\",\n  \"branchName\": \"Sede Centro\",\n  \"message\": \"Test de notificacion\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8081/api/notifications",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8081",
+              "path": ["api", "notifications"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
